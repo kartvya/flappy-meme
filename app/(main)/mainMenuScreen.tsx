@@ -30,6 +30,11 @@ export const AVATARS = [
         name: 'Mc stan',
         image: require('@/src/assets/avtars/mcStan.png'),
         type: 3,
+    },
+    {
+        name: 'Hira Thakur',
+        image: require('@/src/assets/avtars/amitabBachan.png'),
+        type: 4,
     }
 ]
 

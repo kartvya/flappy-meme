@@ -53,9 +53,9 @@ const GameScreen = () => {
   const isFocused = useSharedValue(true);
 
   const bg = useImage(require('@/src/assets/sprites/acpBg.png'));
-  const bird = useImage(selectedAvatarType === 1 ? require('@/src/assets/avtars/acpPradhuman.png') : selectedAvatarType === 2 ? require('@/src/assets/avtars/amma.png') : require('@/src/assets/avtars/mcStan.png'));
-  const tapSoundPlayer = useAudioPlayer(selectedAvatarType === 1 ? require('@/src/assets/audio/cidTapSound.mp3') : selectedAvatarType === 2 ? require('@/src/assets/audio/ammaTapSound.mp3') : require('@/src/assets/audio/mcStanTapAudio.mp3'));
-  const gameOverSoundPlayer = useAudioPlayer(selectedAvatarType === 1 ? require('@/src/assets/audio/cidGameOverSound.mp3') : selectedAvatarType === 2 ? require('@/src/assets/audio/ammaGameOverSound.mp3') : require('@/src/assets/audio/mcStanGameOverSound.mp3'));
+  const bird = useImage(selectedAvatarType === 1 ? require('@/src/assets/avtars/acpPradhuman.png') : selectedAvatarType === 2 ? require('@/src/assets/avtars/amma.png') : selectedAvatarType === 3 ? require('@/src/assets/avtars/mcStan.png') : require('@/src/assets/avtars/amitabBachan.png'));
+  const tapSoundPlayer = useAudioPlayer(selectedAvatarType === 1 ? require('@/src/assets/audio/cidTapSound.mp3') : selectedAvatarType === 2 ? require('@/src/assets/audio/ammaTapSound.mp3') : selectedAvatarType === 3 ? require('@/src/assets/audio/mcStanTapAudio.mp3') : require('@/src/assets/audio/bachanTapSound.mp3'));
+  const gameOverSoundPlayer = useAudioPlayer(selectedAvatarType === 1 ? require('@/src/assets/audio/cidGameOverSound.mp3') : selectedAvatarType === 2 ? require('@/src/assets/audio/ammaGameOverSound.mp3') : selectedAvatarType === 3 ? require('@/src/assets/audio/mcStanGameOverSound.mp3') : require('@/src/assets/audio/bachanGameOverSound.mp3'));
   const pipeBottom = useImage(require('@/src/assets/sprites/pipe-green.png'));
   const pipeTop = useImage(require('@/src/assets/sprites/pipe-green-top.png'));
   const base = useImage(require('@/src/assets/sprites/base.png'));
@@ -390,25 +390,6 @@ const GameScreen = () => {
           {showRestartButton && (
             <>
               <GameOverScrOverLay score={score} onRestart={handleRestart} onQuit={handleQuit} />
-              {/* <TouchableOpacity
-                style={styles.closeButton}
-                onPress={handleQuit}
-                activeOpacity={0.7}
-              >
-                <Ionicons name="close" size={32} color="#fff" />
-              </TouchableOpacity>
-              
-              <View style={styles.restartButtonContainer}>
-                <TouchableOpacity
-                  style={styles.restartButton}
-                  onPress={handleRestart}
-                  activeOpacity={0.7}
-                >
-                  <ThemedText style={styles.restartButtonText} fontSize={24}>
-                    Restart
-                  </ThemedText>
-                </TouchableOpacity>
-              </View> */}
             </>
           )}
         </View>
