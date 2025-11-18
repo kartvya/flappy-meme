@@ -1,24 +1,40 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useFonts } from "expo-font";
+import { SplashScreen, Stack, useRouter } from "expo-router";
+import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-export const unstable_settings = {
-  anchor: '(tabs)',
+SplashScreen.preventAutoHideAsync();
+
+const MainLayout = () => {
+  const navigation = useRouter();
+  
+  useEffect(() => {
+    navigation.navigate('/(main)/mainMenuScreen');
+  },[])
+  
+  return <Stack screenOptions={{ headerShown: false }} />;
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function _layout() {
+  const [loaded, error] = useFonts({
+    "LuckiestGuy-Regular": require("../src/assets/fonts/LuckiestGuy-Regular.ttf"),
+  });
 
+  useEffect(() => {
+    if (loaded || error) {
+      SplashScreen.hideAsync();
+    }
+  }, [loaded, error]);
+
+  if (!loaded) {
+    return null;
+  }
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+          <MainLayout />
+    </GestureHandlerRootView>
   );
 }
+
+export default _layout;
